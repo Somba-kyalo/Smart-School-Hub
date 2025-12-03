@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>SMS - Django</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      height: 100vh;
+      width: 220px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: #1e3c72;
+      color: #fff;
+      padding-top: 60px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #fff;
+      padding: 15px 20px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background: #2a5298;
+      color: #ffd700;
+    }
+
+    .sidebar .active {
+      background: #2a5298;
+      color: #ffd700;
+      font-weight: bold;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 220px;
+      padding: 40px;
+    }
+
+    /* Card style for waiting message */
+    .card-waiting {
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .card-waiting h1 {
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .card-waiting p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .card-waiting .btn-custom {
+      background: #ffd700;
+      color: #1e3c72;
+      font-weight: bold;
+      padding: 10px 25px;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .card-waiting .btn-custom:hover {
+      background: #ffcf33;
+      color: #1e3c72;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding-top: 20px;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <a href="/" class="active"><i class="fa fa-home"></i> Dashboard</a>
+    <a href="/studentclick"><i class="fa fa-user"></i> My Profile</a>
+    <a href="#"><i class="fa fa-book"></i> Courses</a>
+    <a href="#"><i class="fa fa-envelope"></i> Messages</a>
+    <a href="/studentlogin"><i class="fa fa-sign-out"></i> Logout</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="card-waiting">
+      <h1>Hello {{ request.user.first_name }},</h1>
+      <p>
+        Your account has not been approved yet! <br>
+        Our administrative team will review it shortly. <br>
+        Once approved, you'll gain full access to the system.
+      </p>
+      <p>Thank you for signing up. We'll see you soon!</p>
+      <hr style="border-top: 1px solid #ffd700; width: 50%; margin: 30px auto;">
+      <p>Check back later for updates.</p>
+      <a class="btn btn-custom btn-lg" href="/studentlogin" role="button">Logout</a>
+    </div>
+  </div>
+
+  {% include "school/footer.html" %}
+
+</body>
+
+</html>

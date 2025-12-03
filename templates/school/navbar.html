@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>School Management System</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <!-- jQuery and Bootstrap JS -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+  <style>
+    body {
+      padding-top: 70px; /* Space for fixed navbar */
+      font-family: Arial, sans-serif;
+    }
+
+    .navbar-brand {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ffd700 !important; /* golden accent for school theme */
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 16px;
+      color: #ffffff !important;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    /* Hover underline animation */
+    .navbar-nav .nav-link::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 2px;
+      background: #ffd700;
+      transition: width 0.3s;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+    }
+
+    .navbar-nav .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .navbar-nav .nav-link.active {
+      color: #ffd700 !important;
+    }
+
+    .navbar {
+      background: linear-gradient(135deg, #1e3c72, #2a5298); /* school-friendly gradient */
+    }
+
+    /* Toggler button color */
+    .navbar-dark .navbar-toggler-icon {
+      background-color: #ffd700;
+      border-radius: 3px;
+    }
+
+    .navbar-toggler {
+      border: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-md navbar-dark fixed-top">
+    <a href="/" class="navbar-brand">School Management System</a>
+    <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+      <div class="navbar-nav">
+        <!-- Optional left links -->
+      </div>
+
+      <div class="navbar-nav">
+        <a href="/" class="nav-item nav-link active">Home</a>
+        <a href="/adminlogin" class="nav-item nav-link">Admin</a>
+        <a href="/teacherlogin" class="nav-item nav-link">Teacher</a>
+        <a href="/studentlogin" class="nav-item nav-link">Student</a>
+      </div>
+    </div>
+  </nav>
+
+</body>
+
+</html>
